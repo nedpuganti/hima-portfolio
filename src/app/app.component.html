@@ -1,0 +1,44 @@
+<div class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
+
+<header class="nav" [class.nav--solid]="scrolled()" [class.nav--open]="menuOpen()">
+  <div class="wrap nav__bar">
+    <a href="#top" class="logo" (click)="closeMenu()" aria-label="Hima Manne, back to top">
+      <img class="logo__seal" src="images/seal.svg" alt="" width="42" height="42" />
+      <span class="logo__word">Hima <em>Manne</em></span>
+    </a>
+
+    <nav class="nav__links" id="site-menu" aria-label="Main">
+      @for (item of nav; track item.href; let i = $index) {
+        <a [href]="item.href" (click)="closeMenu()" [style.--i]="i">{{ item.label }}</a>
+      }
+      <a href="#contact" class="btn btn-fill nav__cta" (click)="closeMenu()" [style.--i]="nav.length">Let's talk</a>
+      <span class="nav__script script" aria-hidden="true">with love, Hima</span>
+    </nav>
+
+    <button
+      class="burger"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-menu"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <span>© {{ year }} Hima Manne</span>
+    <span class="script footer__sign">with love, Hima</span>
+    <span class="footer__social">
+      <a [href]="links.instagram" target="_blank" rel="noopener">Instagram</a>
+      <a [href]="links.youtube" target="_blank" rel="noopener">YouTube</a>
+      <a [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>

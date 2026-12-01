@@ -1,0 +1,56 @@
+<section class="hero" id="top">
+  @defer (on idle) {
+    <hm-silk-scene variant="hero" />
+  }
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow in" style="--d: 0">MA, SCAD · Atlanta</p>
+      <span class="hero__script script in" style="--d: 2">with love,</span>
+      <h1 class="hero__name" aria-label="Hima Manne">
+        <span class="line" aria-hidden="true">
+          @for (ch of first; track $index) {
+            <span class="ch" [style.--c]="$index">{{ ch }}</span>
+          }
+        </span>
+        <span class="line line--italic" aria-hidden="true">
+          @for (ch of last; track $index) {
+            <span class="ch" [style.--c]="$index + 4">{{ ch }}</span>
+          }
+        </span>
+      </h1>
+      <p class="lead hero__lead in" style="--d: 7">
+        Luxury brand specialist, architect-turned-interior designer and marketer, creating beautiful brands, considered spaces and
+        stories people fall in love with.
+      </p>
+      <ul class="chips">
+        @for (role of roles; track role) {
+          <li class="chip in" [style.--d]="8 + $index * 0.6">{{ role }}</li>
+        }
+      </ul>
+      <div class="hero__cta in" style="--d: 11">
+        <a href="#expertise" class="btn btn-fill">Explore my work <span class="arr">→</span></a>
+        <a href="#contact" class="btn btn-line">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      <div class="art__outline"></div>
+      <div class="arch art__main" [hmParallax]="-0.05">
+        <img src="images/polka.jpg" alt="Hima in a polka-dot dress on a garden path" fetchpriority="high" />
+      </div>
+      <div class="arch art__small" [hmParallax]="0.08">
+        <img src="images/rouge-bag.jpg" alt="Red roses and a rouge handbag" />
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="badge-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
+          <text><textPath href="#badge-circle">LUXURY · INTERIORS · MARKETING ·</textPath></text>
+        </svg>
+        <img class="badge__mark" src="images/monogram.svg" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll to about"><span></span></a>
+</section>

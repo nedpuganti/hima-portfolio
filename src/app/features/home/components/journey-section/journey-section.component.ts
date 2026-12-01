@@ -1,0 +1,206 @@
+import { Component } from '@angular/core';
+
+import { EDUCATION, EXPERIENCE, SKILLS } from '../../../../core/data/hima.data';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
+
+@Component({
+  selector: 'hm-journey-section',
+  imports: [RevealDirective],
+  template: `
+    <section class="section journey" id="journey">
+      <div class="wrap grid">
+        <aside class="stick">
+          <p class="eyebrow" hmReveal>My journey</p>
+          <h2 hmReveal [delay]="80">Experience &amp; <em>education</em></h2>
+
+          <div class="block" hmReveal [delay]="160">
+            <h3 class="label">Education</h3>
+            @for (d of education; track d.degree) {
+              <div class="degree">
+                <span class="years">{{ d.years }}</span>
+                <p class="degree__name">{{ d.degree }}</p>
+                <p class="muted">{{ d.school }}</p>
+              </div>
+            }
+          </div>
+
+          <div class="block" hmReveal [delay]="240">
+            <h3 class="label">Skills</h3>
+            <ul class="skills">
+              @for (s of skills; track s) {
+                <li>{{ s }}</li>
+              }
+            </ul>
+          </div>
+
+          <a href="#contact" class="btn btn-line" hmReveal [delay]="300">Request my CV <span class="arr">→</span></a>
+        </aside>
+
+        <ol class="tl">
+          @for (r of experience; track r.company; let i = $index) {
+            <li hmReveal="right" [delay]="i * 120">
+              <span class="n script">{{ numerals[i] }}</span>
+              <div>
+                <div class="meta">
+                  <p class="company">{{ r.company }}</p>
+                  <span class="years">{{ r.years }}</span>
+                </div>
+                <h3>{{ r.title }}</h3>
+                <ul class="points">
+                  @for (p of r.points; track p) {
+                    <li>{{ p }}</li>
+                  }
+                </ul>
+                @if (r.highlight) {
+                  <p class="highlight"><span aria-hidden="true">✦</span> {{ r.highlight }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+  `,
+  styles: `
+    .grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(48px, 8vw, 100px);
+    }
+    .stick {
+      position: sticky;
+      top: 110px;
+      align-self: start;
+    }
+    .block {
+      margin: 8px 0 34px;
+    }
+    .label {
+      margin-bottom: 14px;
+      color: var(--rouge);
+      font-weight: 600;
+      font-size: 0.72rem;
+      font-family: var(--sans);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .degree {
+      border-left: 1px solid var(--gold);
+      padding: 2px 0 2px 18px;
+    }
+    .degree + .degree {
+      margin-top: 18px;
+    }
+    .degree__name {
+      color: var(--ink);
+      font-size: 1.22rem;
+      font-family: var(--display);
+      line-height: 1.3;
+    }
+    .years {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+    .skills li {
+      border: 1px solid rgba(140, 28, 43, 0.25);
+      border-radius: 999px;
+      background: #fff;
+      padding: 7px 14px;
+      color: var(--rouge);
+      font-weight: 500;
+      font-size: 0.74rem;
+    }
+    .tl {
+      list-style: none;
+    }
+    .tl > li {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 22px;
+      border-bottom: 1px solid var(--line);
+      padding: 34px 0;
+    }
+    .tl > li:first-child {
+      border-top: 1px solid var(--line);
+    }
+    .n {
+      font-size: 2.6rem;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 16px;
+    }
+    .company {
+      color: var(--rouge);
+      font-weight: 600;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    h3 {
+      margin: 6px 0 14px;
+      font-size: 1.65rem;
+    }
+    .points {
+      display: grid;
+      gap: 8px;
+      padding-left: 18px;
+      color: var(--body);
+      font-size: 0.98rem;
+    }
+    .points li::marker {
+      color: var(--rose);
+    }
+    .highlight {
+      display: inline-block;
+      margin-top: 16px;
+      border-radius: 14px;
+      background: var(--blush);
+      padding: 10px 16px;
+      color: var(--rouge);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+    .highlight span {
+      color: var(--gold);
+    }
+    @media (max-width: 1020px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stick {
+        position: static;
+      }
+    }
+    @media (max-width: 620px) {
+      .tl > li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .n {
+        font-size: 2.2rem;
+      }
+      h3 {
+        font-size: 1.45rem;
+      }
+    }
+  `
+})
+export class JourneySectionComponent {
+  readonly experience = EXPERIENCE;
+  readonly education = EDUCATION;
+  readonly skills = SKILLS;
+  readonly numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'];
+}

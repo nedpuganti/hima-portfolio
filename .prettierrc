@@ -1,0 +1,33 @@
+{
+  "printWidth": 140,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "bracketSpacing": true,
+  "jsxBracketSameLine": true,
+  "trailingComma": "none",
+  "quoteProps": "consistent",
+  "arrowParens": "always",
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "parser": "angular"
+      }
+    },
+    {
+      "files": "package*.json",
+      "options": {
+        "printWidth": 1000
+      }
+    },
+    {
+      "files": "angular.json",
+      "options": {
+        "printWidth": 80
+      }
+    }
+  ],
+  "plugins": ["prettier-plugin-jsdoc", "prettier-plugin-css-order", "prettier-plugin-organize-attributes"]
+}

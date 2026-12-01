@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hima-portfolio",
+  "compatibility_date": "2026-08-04",
+  // Static assets only: Cloudflare serves the Angular build and honours public/_headers.
+  "assets": {
+    "directory": "./dist/HimaPortfolio/browser",
+    "not_found_handling": "single-page-application"
+  },
+  // himamanne.com is a zone on the same Cloudflare account, so deploying attaches both
+  // hostnames and creates their DNS records and certificates automatically.
+  "routes": [
+    { "pattern": "himamanne.com", "custom_domain": true },
+    { "pattern": "www.himamanne.com", "custom_domain": true }
+  ],
+  // No *.workers.dev copy of the site.
+  "workers_dev": false
+}

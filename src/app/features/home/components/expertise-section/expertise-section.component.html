@@ -1,0 +1,37 @@
+<section class="section expertise" id="expertise">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow" hmReveal>What I do</p>
+      <h2 hmReveal [delay]="80">Three crafts, <em>one sensibility</em></h2>
+      <p class="sub" hmReveal [delay]="160">Brand, space and story are one conversation. Each discipline makes the others more beautiful.</p>
+    </div>
+
+    <div class="cards">
+      @for (s of services; track s.title; let i = $index) {
+        <article class="card" hmReveal [delay]="i * 140">
+          <div class="card__inner" hmTilt>
+            <div class="arch card__pic">
+              <img [src]="s.image" [alt]="s.alt" loading="lazy" />
+            </div>
+            <span class="card__num script">{{ s.num }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.body }}</p>
+            <ul>
+              @for (t of s.tags; track t) {
+                <li>{{ t }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap center">
+    <span class="quote__mark" hmReveal="zoom">“</span>
+    <blockquote hmReveal [delay]="100">Luxury is in each detail, and <em>beauty</em> is in how you live with it.</blockquote>
+    <cite hmReveal [delay]="220">Hima Manne</cite>
+  </div>
+</section>

@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap');
+
+/* ---------------------------------------------------------------------------
+ * Maison Rouge theme
+ * Porcelain and blush grounds, one Hermès-inspired rouge accent, gold hairlines.
+ * Text colours are chosen for at least 7:1 contrast on the light grounds.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --porcelain: #fffaf8;
+  --blush: #fcefed;
+  --petal: #f6dcdb;
+  --rose: #c0606f; /* script accents; 4.6:1 on porcelain, used only at large sizes */
+  --rouge: #8c1c2b;
+  --rouge-deep: #6a1220;
+  --gold: #b08a5a;
+  --ink: #1f1214;
+  --body: #3b2a2d; /* 11:1 on porcelain */
+  --muted: #5c4649; /* 8:1 on porcelain */
+  --line: rgba(140, 28, 43, 0.16);
+
+  --display: 'Playfair Display', 'Didot', Georgia, serif;
+  --script: 'Great Vibes', cursive;
+  --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --arch: 999px 999px 0 0;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --gutter: clamp(20px, 5vw, 44px);
+  --section: clamp(84px, 12vw, 150px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* No sideways scrolling on phones. `clip` (unlike `hidden`) is honoured by iOS Safari
+   and doesn't create a scroll container, so the fixed header keeps working. */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--porcelain);
+  color: var(--body);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(16px, 1.05vw + 12px, 17.5px);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sections clip their own slide-in animations so nothing pokes past the screen edge. */
+.section {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 400;
+  font-family: var(--display);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+
+h2 {
+  margin: 18px 0 24px;
+  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+
+  em {
+    color: var(--rouge);
+    font-style: italic;
+  }
+}
+
+.wrap {
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  max-width: 1240px;
+}
+
+.section {
+  position: relative;
+  padding: var(--section) 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--rouge);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+
+  &::before {
+    background: var(--gold);
+    width: 30px;
+    height: 1px;
+    content: '';
+  }
+}
+
+.center {
+  text-align: center;
+
+  .eyebrow::after {
+    background: var(--gold);
+    width: 30px;
+    height: 1px;
+    content: '';
+  }
+}
+
+.script {
+  color: var(--rose);
+  font-weight: 400;
+  font-family: var(--script);
+  line-height: 1;
+}
+
+.lead {
+  color: var(--body);
+  font-size: 1.12em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition:
+    background 0.35s,
+    color 0.35s,
+    transform 0.35s var(--ease),
+    box-shadow 0.35s;
+  border: 1px solid var(--rouge);
+  border-radius: 999px;
+  padding: 17px 34px;
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  .arr {
+    transition: transform 0.35s var(--ease);
+  }
+
+  &:hover .arr {
+    transform: translateX(4px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.btn-fill {
+  background: var(--rouge);
+  color: #fff;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -14px rgba(140, 28, 43, 0.6);
+    border-color: var(--rouge-deep);
+    background: var(--rouge-deep);
+  }
+}
+
+.btn-line {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--rouge);
+
+  &:hover {
+    background: var(--rouge);
+    color: #fff;
+  }
+}
+
+/* arch image frame */
+.arch {
+  position: relative;
+  border-radius: var(--arch);
+  background: var(--petal);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Scroll reveals (see RevealDirective). Content is visible without JS:
+ * the hidden state only applies once the directive has tagged the element.
+ * ------------------------------------------------------------------------- */
+.reveal {
+  transition:
+    opacity 1.1s var(--ease),
+    transform 1.1s var(--ease),
+    clip-path 1.4s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+
+  &:not(.is-in) {
+    &[data-reveal='up'] {
+      transform: translateY(34px);
+      opacity: 0;
+    }
+    &[data-reveal='fade'] {
+      opacity: 0;
+    }
+    &[data-reveal='left'] {
+      transform: translateX(-40px);
+      opacity: 0;
+    }
+    &[data-reveal='right'] {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+    &[data-reveal='zoom'] {
+      transform: scale(0.92);
+      opacity: 0;
+    }
+    &[data-reveal='arch'] {
+      clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+    }
+    &[data-reveal='line'] {
+      transform: scaleX(0);
+    }
+  }
+
+  &[data-reveal='arch'] {
+    clip-path: inset(0 0 0 0 round 999px 999px 0 0);
+
+    img {
+      transform: scale(1.12);
+      transition: transform 2s var(--ease);
+    }
+
+    &.is-in img {
+      transform: none;
+    }
+  }
+
+  &[data-reveal='line'] {
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal img {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

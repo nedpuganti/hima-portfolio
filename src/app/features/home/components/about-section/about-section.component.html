@@ -1,0 +1,50 @@
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track">
+    @for (item of ribbon; track $index) {
+      <span>{{ item }}</span><i>✦</i>
+    }
+  </div>
+</div>
+
+<section class="section about" id="about">
+  <div class="wrap about__grid">
+    <div class="about__art">
+      <div class="about__frame" hmReveal="fade" [delay]="300"></div>
+      <div class="arch about__photo" hmReveal="arch">
+        <img src="images/portrait-nyc.jpg" alt="Portrait of Hima Manne" loading="lazy" [hmParallax]="-0.06" />
+      </div>
+      <div class="about__note" hmReveal="zoom" [delay]="500">
+        <small>MA · SCAD</small>
+        <b>Luxury &amp; Brand</b>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow" hmReveal>About me</p>
+      <h2 hmReveal [delay]="80">Where heritage meets <em>a modern, feminine eye</em></h2>
+      <p class="lead" hmReveal [delay]="160">
+        I build and support luxury brands through strategic marketing, refined client service and meticulous operations, with a deep
+        appreciation for craftsmanship and heritage.
+      </p>
+      <p hmReveal [delay]="220">
+        Trained first as an architect and then with a Master's in Luxury &amp; Brand Management from SCAD, I've grown social engagement
+        for a fashion boutique, led visual merchandising at COS, and today care for Rolex, Cartier and Jaeger-LeCoultre timepieces at Brown
+        &amp; Company Jewelers. I bring both creative vision and disciplined execution.
+      </p>
+      <p hmReveal [delay]="280">
+        Based in Atlanta, I also share this world on camera through <em>With Love, Hima</em>, where a community of 18K+ follows my take
+        on intentional luxury, fashion, interiors and travel.
+      </p>
+      <p class="about__sign script" hmReveal="fade" [delay]="340">Hima</p>
+      <div class="about__line" hmReveal="line"></div>
+      <dl class="stats">
+        @for (s of stats; track s.label; let i = $index) {
+          <div hmReveal [delay]="i * 120">
+            <dt>{{ s.label }}</dt>
+            <dd>{{ s.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</section>

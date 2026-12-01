@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Source for public/og-image.png (link previews). Rebuild: bash share/build.sh -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 60px 72px;
+    background:
+      radial-gradient(620px circle at 86% 22%, #f6dcdb, transparent 65%),
+      radial-gradient(520px circle at 0% 100%, #fcefed, transparent 70%),
+      #fffaf8;
+    color: #1f1214;
+    font-family: "Jost", system-ui, sans-serif;
+  }
+  .top { display: flex; align-items: center; gap: 18px; }
+  .seal { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 10px 24px -10px rgba(106,18,32,.6); }
+  .name { font: 500 30px "Playfair Display", serif; }
+  .name em { color: #8c1c2b; }
+  .role { margin-top: 2px; color: #8c1c2b; font-weight: 600; font-size: 15px; letter-spacing: .24em; text-transform: uppercase; }
+  .copy { max-width: 690px; }
+  .script { color: #c0606f; font: 58px "Great Vibes", cursive; line-height: 1; }
+  h1 { margin-top: 4px; font: 400 66px/1.06 "Playfair Display", serif; letter-spacing: -.01em; }
+  h1 em { color: #8c1c2b; }
+  .bottom { display: flex; align-items: flex-end; gap: 38px; }
+  .stats { display: flex; gap: 38px; }
+  .stats strong { display: block; color: #8c1c2b; font: 400 38px "Playfair Display", serif; line-height: 1.1; }
+  .stats span { color: #5c4649; font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  .url { padding: 14px 24px; border-radius: 999px; background: #8c1c2b; color: #fff; font-weight: 600; font-size: 20px; letter-spacing: .04em; }
+  .frame { position: absolute; top: 44px; right: 58px; width: 300px; height: 500px; border: 1.5px solid #b08a5a; border-radius: 999px 999px 0 0; }
+  .photo {
+    position: absolute; top: 62px; right: 76px; width: 300px; height: 500px;
+    border-radius: 999px 999px 0 0; object-fit: cover; object-position: 50% 30%;
+    box-shadow: 0 40px 80px -40px rgba(106,18,32,.6);
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <img class="seal" src="../public/images/seal.svg" alt="">
+    <div>
+      <p class="name">Hima <em>Manne</em></p>
+      <p class="role">Luxury Brand · Interiors · Marketing</p>
+    </div>
+  </div>
+  <div class="frame"></div>
+  <img class="photo" src="../public/images/polka.jpg" alt="">
+  <div class="copy">
+    <p class="script">with love,</p>
+    <h1>Beautiful brands, considered <em>spaces</em> &amp; stories.</h1>
+  </div>
+  <div class="bottom">
+    <div class="stats">
+      <div><strong>MA</strong><span>SCAD Luxury</span></div>
+      <div><strong>+296%</strong><span>IG engagement</span></div>
+      <div><strong>18.3K</strong><span>Community</span></div>
+    </div>
+    <p class="url">himamanne.com</p>
+  </div>
+</body>
+</html>
