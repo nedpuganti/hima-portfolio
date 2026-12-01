@@ -1,0 +1,343 @@
+/* ---------- Layout: swipe carousel by default, pinned gallery when :host(.pinned) ---------- */
+.work {
+  position: relative;
+  background: var(--porcelain);
+}
+
+.stage {
+  padding: var(--section) 0;
+}
+
+.track {
+  display: flex;
+  gap: 28px;
+  padding: 4px var(--gutter) 24px;
+  overflow-x: auto;
+  scroll-padding-left: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+:host(.pinned) {
+  .stage {
+    display: flex;
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 0 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .track {
+    gap: 40px;
+    will-change: transform;
+    padding: 0 max(var(--gutter), calc((100vw - 1240px) / 2 + 44px));
+    width: max-content;
+    overflow: visible;
+  }
+}
+
+/* ---------- Intro column ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(420px, 82vw);
+
+  h2 {
+    margin: 16px 0 18px;
+  }
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  color: var(--rouge);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  &__line {
+    position: relative;
+    background: var(--line);
+    width: 56px;
+    height: 1px;
+    overflow: hidden;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      animation: sweep 2.2s var(--ease) infinite;
+      background: var(--rouge);
+      content: '';
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 28px;
+  background: #fff;
+  width: min(380px, 80vw);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -45px rgba(106, 18, 32, 0.5);
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+:host(.pinned) .card {
+  grid-template-columns: 0.95fr 1fr;
+  width: min(760px, 62vw);
+  height: min(500px, 64vh);
+}
+
+.card__pic {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+}
+
+:host(.pinned) .card__pic {
+  aspect-ratio: auto;
+}
+
+.card__num {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  border-radius: 999px;
+  background: rgba(255, 250, 248, 0.92);
+  padding: 4px 12px;
+  color: var(--rouge);
+  font-size: 1rem;
+  font-family: var(--display);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 30px;
+}
+
+:host(.pinned) .card__body {
+  justify-content: center;
+  padding: 40px 38px;
+}
+
+.card__house {
+  color: var(--rouge);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+}
+
+.card__text {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.card__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dd {
+    color: var(--rouge);
+    font-size: 1.9rem;
+    font-family: var(--display);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dt {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+}
+
+/* Closing card */
+.card--cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  background:
+    radial-gradient(80% 70% at 90% 0%, #a3283a, transparent 60%),
+    var(--rouge);
+  padding: 40px 34px;
+  color: #fff;
+
+  .script {
+    color: var(--petal);
+    font-size: 2.6rem;
+  }
+}
+
+:host(.pinned) .card--cta {
+  grid-template-columns: none;
+  padding: 60px 56px;
+  width: min(460px, 40vw);
+}
+
+.cta__title {
+  color: #fff;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  font-family: var(--display);
+  line-height: 1.2;
+
+  em {
+    color: var(--petal);
+  }
+}
+
+.btn-white {
+  border-color: #fff;
+  background: #fff;
+  color: var(--rouge);
+
+  &:hover {
+    background: var(--petal);
+  }
+}
+
+/* Progress bar under the pinned gallery */
+.bar {
+  margin: 34px auto 0;
+  background: var(--line);
+  width: min(320px, 50vw);
+  height: 2px;
+  overflow: hidden;
+
+  span {
+    display: block;
+    transform-origin: left;
+    background: var(--rouge);
+    height: 100%;
+  }
+}
+
+/* ---------- Maisons strip ---------- */
+.maisons {
+  border-block: 1px solid var(--line);
+  background: var(--porcelain);
+  padding: 34px 0;
+  overflow: hidden;
+}
+
+.maisons__label {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.maisons__viewport {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.maisons__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 64px;
+  animation: maisons 36s linear infinite;
+  white-space: nowrap;
+
+  span {
+    color: var(--ink);
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-family: var(--display);
+    letter-spacing: 0.02em;
+
+    &:nth-child(odd) {
+      font-style: italic;
+    }
+
+    &::after {
+      margin-left: 64px;
+      color: var(--gold);
+      font-style: normal;
+      font-size: 0.9rem;
+      content: '✦';
+    }
+  }
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes maisons {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maisons__track,
+  .hint__line::after {
+    animation: none;
+  }
+  .maisons__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 40px;
+    width: 100%;
+    white-space: normal;
+  }
+}

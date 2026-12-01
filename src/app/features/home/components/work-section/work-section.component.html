@@ -1,0 +1,60 @@
+<section class="work" id="work" #section aria-labelledby="work-title">
+  <div class="stage">
+    <div class="track" #track>
+      <header class="intro">
+        <p class="eyebrow" hmReveal>Selected work</p>
+        <h2 id="work-title" hmReveal="mask" [delay]="80">Chapters in <em>luxury</em></h2>
+        <p class="muted" hmReveal [delay]="160">
+          From fine watch maisons to fashion floors and her own channel: the work behind the numbers.
+        </p>
+        <p class="hint" hmReveal [delay]="240" aria-hidden="true">
+          <span class="hint__line"></span>
+          {{ pinned() ? 'Scroll to explore' : 'Swipe to explore' }}
+        </p>
+      </header>
+
+      @for (w of work; track w.num) {
+        <article class="card" data-cursor="View">
+          <div class="card__pic">
+            <img [src]="w.image" [alt]="w.alt" loading="lazy" />
+            <span class="card__num">{{ w.num }}</span>
+          </div>
+          <div class="card__body">
+            <p class="card__house">{{ w.house }}</p>
+            <h3>{{ w.title }}</h3>
+            <p class="card__text">{{ w.body }}</p>
+            <dl class="card__metrics">
+              @for (m of w.metrics; track m.label) {
+                <div>
+                  <dt>{{ m.label }}</dt>
+                  <dd [hmCountUp]="m.value">{{ m.value }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+        </article>
+      }
+
+      <aside class="card card--cta">
+        <span class="script">your story next?</span>
+        <p class="cta__title">Let's create something <em>beautiful</em> together.</p>
+        <a href="#contact" class="btn btn-white" hmMagnetic>Start a conversation <span class="arr">→</span></a>
+      </aside>
+    </div>
+
+    @if (pinned()) {
+      <div class="bar" aria-hidden="true"><span [style.transform]="'scaleX(' + progress() + ')'"></span></div>
+    }
+  </div>
+</section>
+
+<div class="maisons" aria-label="Houses Hima has worked with or cared for">
+  <p class="maisons__label">Houses &amp; maisons</p>
+  <div class="maisons__viewport">
+    <div class="maisons__track">
+      @for (m of maisons; track $index) {
+        <span [attr.aria-hidden]="$index >= maisons.length / 2 ? 'true' : null">{{ m }}</span>
+      }
+    </div>
+  </div>
+</div>

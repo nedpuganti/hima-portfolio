@@ -289,3 +289,75 @@ h2 {
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Editorial details
+ * ------------------------------------------------------------------------- */
+
+/* Custom cursor (CursorComponent) replaces the pointer on mouse devices only. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* A whisper of film grain over everything, like printed paper. */
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  pointer-events: none;
+  content: '';
+  opacity: 0.045;
+}
+
+/* Headings rise out of an invisible mask, line by line. */
+.reveal[data-reveal='mask'] {
+  transition:
+    clip-path 1.2s var(--ease),
+    transform 1.2s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  clip-path: inset(0 0 -0.2em 0);
+}
+.reveal[data-reveal='mask']:not(.is-in) {
+  transform: translateY(0.6em);
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Toast (copy email). */
+.toast {
+  position: fixed;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translate(-50%, 20px);
+  z-index: 250;
+  transition:
+    opacity 0.35s,
+    transform 0.45s var(--ease);
+  box-shadow: 0 18px 40px -18px rgba(31, 18, 20, 0.6);
+  border-radius: 999px;
+  background: var(--ink);
+  padding: 13px 22px;
+  pointer-events: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.88rem;
+  opacity: 0;
+
+  &.is-on {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+/* Visible to screen readers only. */
+.sr-only {
+  position: absolute;
+  margin: -1px;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

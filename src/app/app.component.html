@@ -1,3 +1,6 @@
+<a class="skip" href="#main">Skip to content</a>
+<hm-intro [pageReady]="pageReady()" />
+<hm-cursor />
 <div class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
 
 <header class="nav" [class.nav--solid]="scrolled()" [class.nav--open]="menuOpen()">
@@ -9,10 +12,23 @@
 
     <nav class="nav__links" id="site-menu" aria-label="Main">
       @for (item of nav; track item.href; let i = $index) {
-        <a [href]="item.href" (click)="closeMenu()" [style.--i]="i">{{ item.label }}</a>
+        <a
+          [href]="item.href"
+          (click)="closeMenu()"
+          [style.--i]="i"
+          [class.is-active]="active() === item.href"
+          [attr.aria-current]="active() === item.href ? 'true' : null"
+          >{{ item.label }}</a
+        >
       }
-      <a href="#contact" class="btn btn-fill nav__cta" (click)="closeMenu()" [style.--i]="nav.length">Let's talk</a>
+      <a href="#contact" class="btn btn-fill nav__cta" hmMagnetic (click)="closeMenu()" [style.--i]="nav.length">Let's talk</a>
       <span class="nav__script script" aria-hidden="true">with love, Hima</span>
+      <div class="nav__social" [style.--i]="nav.length + 2">
+        <a [href]="links.instagram" target="_blank" rel="noopener">Instagram</a>
+        <a [href]="links.youtube" target="_blank" rel="noopener">YouTube</a>
+        <a [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="nav__mail" [href]="'mailto:' + links.email">{{ links.email }}</a>
+      </div>
     </nav>
 
     <button
@@ -27,18 +43,11 @@
   </div>
 </header>
 
-<main>
-  <router-outlet />
+<main id="main" tabindex="-1">
+  <router-outlet (activate)="pageReady.set(true)" />
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__row">
-    <span>© {{ year }} Hima Manne</span>
-    <span class="script footer__sign">with love, Hima</span>
-    <span class="footer__social">
-      <a [href]="links.instagram" target="_blank" rel="noopener">Instagram</a>
-      <a [href]="links.youtube" target="_blank" rel="noopener">YouTube</a>
-      <a [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
-    </span>
-  </div>
-</footer>
+<!-- The footer waits for the page, so it never paints above empty content. -->
+@if (pageReady()) {
+  <hm-site-footer />
+}

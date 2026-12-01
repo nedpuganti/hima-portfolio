@@ -58,7 +58,7 @@ export const SERVICES: Service[] = [
     title: 'Luxury Brand & Client Experience',
     body: 'From fine watch houses to fashion boutiques, I protect brand integrity and client trust through refined service and meticulous detail.',
     tags: ['Brand heritage', 'Clienteling', 'Quality control', 'Vendor relations'],
-    image: 'images/fountain.jpg',
+    image: 'images/fountain.webp',
     alt: 'Hima with a Chanel bag and rouge sandals'
   },
   {
@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
     title: 'Interiors & Visual Merchandising',
     body: 'Trained as an architect, I design spaces and store displays that feel effortless, reflect the brand and draw people in.',
     tags: ['Architecture', 'Store displays', 'Residential', 'Styling'],
-    image: 'images/living-room.jpg',
+    image: 'images/living-room.webp',
     alt: 'A soft, light-filled living room with a gilded mirror'
   },
   {
@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
     title: 'Marketing & Content',
     body: 'Photography, video and social strategy that tell a brand’s story beautifully, and grow the numbers that matter.',
     tags: ['Social strategy', 'Photo & video', 'Campaigns', 'Personal styling'],
-    image: 'images/staircase.jpg',
+    image: 'images/staircase.webp',
     alt: 'Hima filming at a sculptural staircase'
   }
 ];
@@ -95,12 +95,12 @@ export const VIDEOS: Video[] = [
 ];
 
 export const INSTAGRAM_TILES: { src: string; alt: string }[] = [
-  { src: 'images/vases.jpg', alt: 'Vases with spring flowers' },
-  { src: 'images/polka.jpg', alt: 'Polka-dot dress' },
-  { src: 'images/ceramics.jpg', alt: 'Ceramic vases' },
-  { src: 'images/portrait-nyc.jpg', alt: 'Hima in New York' },
-  { src: 'images/rouge-bag.jpg', alt: 'Red roses and a rouge handbag' },
-  { src: 'images/living-room.jpg', alt: 'A soft living room' }
+  { src: 'images/vases.webp', alt: 'Vases with spring flowers' },
+  { src: 'images/polka.webp', alt: 'Polka-dot dress' },
+  { src: 'images/ceramics.webp', alt: 'Ceramic vases' },
+  { src: 'images/portrait-nyc.webp', alt: 'Hima in New York' },
+  { src: 'images/rouge-bag.webp', alt: 'Red roses and a rouge handbag' },
+  { src: 'images/living-room.webp', alt: 'A soft living room' }
 ];
 
 export interface Role {
@@ -158,3 +158,63 @@ export const EDUCATION: Degree[] = [
   { years: '2021 – 2023', degree: 'Master of Arts, Luxury & Brand Management', school: 'Savannah College of Art and Design' },
   { years: '2013 – 2018', degree: 'Bachelor of Architecture', school: 'CSIIT' }
 ];
+
+export interface WorkItem {
+  num: string;
+  house: string;
+  title: string;
+  body: string;
+  /** Headline figures; numbers animate in when the card comes into view. */
+  metrics: Stat[];
+  image: string;
+  alt: string;
+}
+
+/** Selected Work: chapters of her career, told as editorial case cards (from her resume). */
+export const WORK: WorkItem[] = [
+  {
+    num: '01',
+    house: 'Hand in Pocket',
+    title: 'Social that sells',
+    body: 'Led photography, video and social storytelling for an Atlanta boutique, alongside personal styling and visual merchandising.',
+    metrics: [
+      { value: '+296%', label: 'IG engagement' },
+      { value: '+86.6%', label: 'Account reach' }
+    ],
+    image: 'images/rouge-bag.webp',
+    alt: 'Red roses and a rouge handbag'
+  },
+  {
+    num: '02',
+    house: 'COS',
+    title: 'Windows that draw you in',
+    body: 'As Visual Key Lead, kept every display true to brand guidelines while reflecting the season, and ran the stockroom behind it.',
+    metrics: [{ value: 'Nominee', label: 'Erling Persson Award' }],
+    image: 'images/living-room.webp',
+    alt: 'A soft, light-filled interior'
+  },
+  {
+    num: '03',
+    house: 'Brown & Company Jewelers',
+    title: 'Caring for icons',
+    body: 'Quality control and service for fine timepieces and diamonds, where brand integrity and client trust are everything.',
+    metrics: [{ value: '4', label: 'Watch maisons' }],
+    image: 'images/fountain.webp',
+    alt: 'Hima with a Chanel bag and rouge sandals'
+  },
+  {
+    num: '04',
+    house: 'With Love, Hima',
+    title: 'A brand of her own',
+    body: 'A lifestyle channel on intentional luxury, fashion, interiors and travel, planned, shot and edited end to end.',
+    metrics: [
+      { value: '18.3K', label: 'Subscribers' },
+      { value: '30', label: 'Films' }
+    ],
+    image: 'images/portrait-nyc.webp',
+    alt: 'Portrait of Hima in New York'
+  }
+];
+
+/** Houses she has worked with or cared for (names only, no logos). */
+export const MAISONS = ['Rolex', 'Cartier', 'IWC Schaffhausen', 'Jaeger-LeCoultre', 'COS', 'Hand in Pocket', 'SCAD'] as const;

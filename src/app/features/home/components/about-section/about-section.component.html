@@ -11,7 +11,7 @@
     <div class="about__art">
       <div class="about__frame" hmReveal="fade" [delay]="300"></div>
       <div class="arch about__photo" hmReveal="arch">
-        <img src="images/portrait-nyc.jpg" alt="Portrait of Hima Manne" loading="lazy" [hmParallax]="-0.06" />
+        <img src="images/portrait-nyc.webp" alt="Portrait of Hima Manne" loading="lazy" [hmParallax]="-0.06" />
       </div>
       <div class="about__note" hmReveal="zoom" [delay]="500">
         <small>MA · SCAD</small>
@@ -21,7 +21,7 @@
 
     <div>
       <p class="eyebrow" hmReveal>About me</p>
-      <h2 hmReveal [delay]="80">Where heritage meets <em>a modern, feminine eye</em></h2>
+      <h2 hmReveal="mask" [delay]="80">Where heritage meets <em>a modern, feminine eye</em></h2>
       <p class="lead" hmReveal [delay]="160">
         I build and support luxury brands through strategic marketing, refined client service and meticulous operations, with a deep
         appreciation for craftsmanship and heritage.
@@ -41,7 +41,7 @@
         @for (s of stats; track s.label; let i = $index) {
           <div hmReveal [delay]="i * 120">
             <dt>{{ s.label }}</dt>
-            <dd>{{ s.value }}</dd>
+            <dd [hmCountUp]="s.value">{{ s.value }}</dd>
           </div>
         }
       </dl>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 
 import { EDUCATION, EXPERIENCE, SKILLS } from '../../../../core/data/hima.data';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
@@ -11,7 +11,7 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
       <div class="wrap grid">
         <aside class="stick">
           <p class="eyebrow" hmReveal>My journey</p>
-          <h2 hmReveal [delay]="80">Experience &amp; <em>education</em></h2>
+          <h2 hmReveal="mask" [delay]="80">Experience &amp; <em>education</em></h2>
 
           <div class="block" hmReveal [delay]="160">
             <h3 class="label">Education</h3>
@@ -36,9 +36,11 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
           <a href="#contact" class="btn btn-line" hmReveal [delay]="300">Request my CV <span class="arr">→</span></a>
         </aside>
 
+        <div class="tl-wrap" #tl [style.--p]="progress()">
+        <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
         <ol class="tl">
           @for (r of experience; track r.company; let i = $index) {
-            <li hmReveal="right" [delay]="i * 120">
+            <li hmReveal="right" [delay]="i * 120" [class.reached]="reached() > i">
               <span class="n script">{{ numerals[i] }}</span>
               <div>
                 <div class="meta">
@@ -58,6 +60,7 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
             </li>
           }
         </ol>
+        </div>
       </div>
     </section>
   `,
@@ -119,8 +122,49 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
       font-weight: 500;
       font-size: 0.74rem;
     }
+    /* A rouge line draws down the timeline as you scroll; each role's marker fills when reached. */
+    .tl-wrap {
+      position: relative;
+      padding-left: 34px;
+    }
+    .rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6px;
+      background: var(--line);
+      width: 1px;
+    }
+    .rail__fill {
+      display: block;
+      transform: scaleY(var(--p, 1));
+      transform-origin: top;
+      background: linear-gradient(var(--rose), var(--rouge));
+      height: 100%;
+    }
     .tl {
       list-style: none;
+    }
+    .tl > li {
+      position: relative;
+    }
+    .tl > li::before {
+      position: absolute;
+      top: 44px;
+      left: -33px;
+      transition: background 0.5s, transform 0.5s var(--ease), box-shadow 0.5s;
+      box-shadow: 0 0 0 4px var(--porcelain);
+      border: 1.5px solid var(--rouge);
+      border-radius: 50%;
+      background: var(--porcelain);
+      width: 11px;
+      height: 11px;
+      content: '';
+    }
+    .tl > li.reached::before {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 4px var(--porcelain), 0 0 0 9px rgba(140, 28, 43, 0.12);
+      background: var(--rouge);
     }
     .tl > li {
       display: grid;
@@ -203,4 +247,37 @@ export class JourneySectionComponent {
   readonly education = EDUCATION;
   readonly skills = SKILLS;
   readonly numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'];
+
+  /** 0 → 1 as the timeline passes the reading line (60% down the screen). */
+  readonly progress = signal(1);
+  /** How many roles the line has reached. */
+  readonly reached = signal(this.experience.length);
+
+  private readonly tl = viewChild.required<ElementRef<HTMLElement>>('tl');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const wrap = this.tl().nativeElement;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const line = innerHeight * 0.6;
+        const r = wrap.getBoundingClientRect();
+        this.progress.set(Math.min(Math.max((line - r.top) / r.height, 0), 1));
+        const items = wrap.querySelectorAll<HTMLElement>('.tl > li');
+        this.reached.set([...items].filter((li) => li.getBoundingClientRect().top + 44 < line).length);
+      };
+      const onScroll = () => (frame ||= requestAnimationFrame(update));
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      update();
+      destroyRef.onDestroy(() => {
+        cancelAnimationFrame(frame);
+        removeEventListener('scroll', onScroll);
+        removeEventListener('resize', onScroll);
+      });
+    });
+  }
 }

@@ -5,7 +5,11 @@
 
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow in" style="--d: 0">MA, SCAD · Atlanta</p>
+      <p class="now in" style="--d: 0">
+        <span class="now__dot" aria-hidden="true"></span>
+        Currently at <strong>Brown &amp; Company Jewelers</strong>
+      </p>
+      <p class="eyebrow in" style="--d: 1">MA, SCAD · Atlanta</p>
       <span class="hero__script script in" style="--d: 2">with love,</span>
       <h1 class="hero__name" aria-label="Hima Manne">
         <span class="line" aria-hidden="true">
@@ -19,9 +23,17 @@
           }
         </span>
       </h1>
+      <p class="rotator in" style="--d: 6">
+        <span class="sr-only">Creating beautiful brands, spaces, stories and experiences.</span>
+        <span aria-hidden="true">Creating beautiful</span>
+        <span class="rotator__mask" aria-hidden="true">
+          @for (w of words; track w; let i = $index) {
+            <em class="rotator__word" [class.is-on]="i === word()" [class.is-out]="i === prevWord()">{{ w }}</em>
+          }
+        </span>
+      </p>
       <p class="lead hero__lead in" style="--d: 7">
-        Luxury brand specialist, architect-turned-interior designer and marketer, creating beautiful brands, considered spaces and
-        stories people fall in love with.
+        Luxury brand specialist, architect-turned-interior designer and marketer, crafting work people fall in love with.
       </p>
       <ul class="chips">
         @for (role of roles; track role) {
@@ -29,18 +41,18 @@
         }
       </ul>
       <div class="hero__cta in" style="--d: 11">
-        <a href="#expertise" class="btn btn-fill">Explore my work <span class="arr">→</span></a>
-        <a href="#contact" class="btn btn-line">Get in touch</a>
+        <a href="#work" class="btn btn-fill" hmMagnetic>Explore my work <span class="arr">→</span></a>
+        <a href="#contact" class="btn btn-line" hmMagnetic>Get in touch</a>
       </div>
     </div>
 
     <div class="hero__art">
       <div class="art__outline"></div>
       <div class="arch art__main" [hmParallax]="-0.05">
-        <img src="images/polka.jpg" alt="Hima in a polka-dot dress on a garden path" fetchpriority="high" />
+        <img src="images/polka.webp" alt="Hima in a polka-dot dress on a garden path" fetchpriority="high" />
       </div>
       <div class="arch art__small" [hmParallax]="0.08">
-        <img src="images/rouge-bag.jpg" alt="Red roses and a rouge handbag" />
+        <img src="images/rouge-bag.webp" alt="Red roses and a rouge handbag" />
       </div>
       <div class="badge" aria-hidden="true">
         <svg viewBox="0 0 120 120">

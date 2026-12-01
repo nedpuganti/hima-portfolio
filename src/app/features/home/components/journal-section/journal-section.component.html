@@ -3,7 +3,7 @@
     <div class="head">
       <div>
         <p class="eyebrow" hmReveal>The Journal</p>
-        <h2 hmReveal [delay]="80">Life, style &amp; <em>travel</em> on film</h2>
+        <h2 hmReveal="mask" [delay]="80">Life, style &amp; <em>travel</em> on film</h2>
         <p class="muted" hmReveal [delay]="160">
           On YouTube I share the slower side of luxury: intentional purchases, café hopping, city guides and the small rituals that make a
           life feel beautiful.
@@ -12,7 +12,7 @@
       <div class="stats">
         @for (s of stats; track s.label; let i = $index) {
           <div hmReveal="zoom" [delay]="i * 120">
-            <b>{{ s.value }}</b><small>{{ s.label }}</small>
+            <b [hmCountUp]="s.value">{{ s.value }}</b><small>{{ s.label }}</small>
           </div>
         }
       </div>
@@ -20,7 +20,16 @@
 
     <div class="vids">
       @for (v of videos; track v.id; let i = $index) {
-        <a class="vid" [href]="'https://www.youtube.com/watch?v=' + v.id" target="_blank" rel="noopener" hmReveal [delay]="(i % 3) * 120">
+        <a
+          class="vid"
+          data-cursor="Play"
+          [href]="'https://www.youtube.com/watch?v=' + v.id"
+          target="_blank"
+          rel="noopener"
+          (click)="play($event, v)"
+          [attr.aria-label]="'Play ' + v.title"
+          hmReveal
+          [delay]="(i % 3) * 120">
           <div class="vid__th">
             <img [src]="thumb(v.id)" alt="" loading="lazy" />
             <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" /></svg></span>
@@ -32,15 +41,17 @@
     </div>
 
     <div class="center cta" hmReveal>
-      <a [href]="links.youtube" target="_blank" rel="noopener" class="btn btn-fill">Watch on YouTube <span class="arr">→</span></a>
+      <a [href]="links.youtube" target="_blank" rel="noopener" class="btn btn-fill" hmMagnetic>Watch on YouTube <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
+<hm-video-lightbox #lightbox />
+
 <section class="insta">
   <div class="wrap center">
     <span class="script insta__script" hmReveal="fade">follow along</span>
-    <h2 hmReveal [delay]="100">
+    <h2 hmReveal="mask" [delay]="100">
       <a [href]="links.instagram" target="_blank" rel="noopener">&#64;withlove<em>hima</em></a>
     </h2>
   </div>

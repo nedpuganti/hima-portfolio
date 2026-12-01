@@ -2,18 +2,22 @@ import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular
 import { RouterOutlet } from '@angular/router';
 
 import { LINKS } from './core/data/hima.data';
+import { SiteFooterComponent } from './layout/site-footer/site-footer.component';
+import { CursorComponent } from './shared/components/cursor/cursor.component';
+import { IntroComponent } from './shared/components/intro/intro.component';
+import { MagneticDirective } from './shared/directives/magnetic.directive';
 
 @Component({
   selector: 'hm-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, IntroComponent, CursorComponent, SiteFooterComponent, MagneticDirective],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
   readonly links = LINKS;
-  readonly year = new Date().getFullYear();
   readonly nav = [
     { href: '#about', label: 'About' },
+    { href: '#work', label: 'Work' },
     { href: '#expertise', label: 'Expertise' },
     { href: '#journal', label: 'Journal' },
     { href: '#journey', label: 'Journey' }
@@ -22,6 +26,10 @@ export class AppComponent {
   readonly menuOpen = signal(false);
   readonly scrolled = signal(false);
   readonly progress = signal(0);
+  /** Section currently in view, for highlighting its menu link. */
+  readonly active = signal('');
+  /** True once the routed page has rendered; gates the footer and the boot loader. */
+  readonly pageReady = signal(false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -33,6 +41,13 @@ export class AppComponent {
         const max = document.documentElement.scrollHeight - innerHeight;
         this.scrolled.set(y > 24);
         this.progress.set(max > 0 ? y / max : 0);
+        // The last section whose top has passed 40% of the screen is the one being read.
+        let current = '';
+        for (const { href } of this.nav) {
+          const el = document.getElementById(href.slice(1));
+          if (el && el.getBoundingClientRect().top < innerHeight * 0.4) current = href;
+        }
+        this.active.set(current);
       };
       const onScroll = () => (frame ||= requestAnimationFrame(update));
       addEventListener('scroll', onScroll, { passive: true });

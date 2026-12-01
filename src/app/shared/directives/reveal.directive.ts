@@ -1,6 +1,6 @@
 import { Directive, ElementRef, afterNextRender, inject, input, DestroyRef } from '@angular/core';
 
-export type RevealVariant = 'up' | 'fade' | 'arch' | 'left' | 'right' | 'zoom' | 'line';
+export type RevealVariant = 'up' | 'fade' | 'arch' | 'left' | 'right' | 'zoom' | 'line' | 'mask';
 
 /**
  * Adds `is-in` once the element scrolls into view, so the CSS in styles.scss can animate it.

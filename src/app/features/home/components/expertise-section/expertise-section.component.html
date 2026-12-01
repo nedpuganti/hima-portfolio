@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="center">
       <p class="eyebrow" hmReveal>What I do</p>
-      <h2 hmReveal [delay]="80">Three crafts, <em>one sensibility</em></h2>
+      <h2 hmReveal="mask" [delay]="80">Three crafts, <em>one sensibility</em></h2>
       <p class="sub" hmReveal [delay]="160">Brand, space and story are one conversation. Each discipline makes the others more beautiful.</p>
     </div>
 
@@ -31,7 +31,11 @@
 <section class="quote">
   <div class="wrap center">
     <span class="quote__mark" hmReveal="zoom">“</span>
-    <blockquote hmReveal [delay]="100">Luxury is in each detail, and <em>beauty</em> is in how you live with it.</blockquote>
+    <blockquote hmScrollFill [attr.aria-label]="quote.map(w => w.text).join(' ')">
+      @for (w of quote; track $index) {
+        <span class="w" [class.w--em]="w.em" [style.--i]="$index" aria-hidden="true">{{ w.text }} </span>
+      }
+    </blockquote>
     <cite hmReveal [delay]="220">Hima Manne</cite>
   </div>
 </section>

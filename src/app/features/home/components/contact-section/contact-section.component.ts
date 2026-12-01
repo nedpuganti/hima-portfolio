@@ -1,12 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { LINKS } from '../../../../core/data/hima.data';
+import { MagneticDirective } from '../../../../shared/directives/magnetic.directive';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
 
 @Component({
   selector: 'hm-contact-section',
-  imports: [RevealDirective, SilkSceneComponent],
+  imports: [RevealDirective, SilkSceneComponent, MagneticDirective],
   template: `
     <section class="contact" id="contact">
       <div class="wrap">
@@ -20,7 +21,13 @@ import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
             <span class="script">let's work together</span>
             <h2>Let's create something <em>beautiful</em></h2>
             <p>For brand consulting, interior commissions, marketing projects or collaborations, I'd love to hear from you.</p>
-            <a [href]="'mailto:' + links.email" class="btn btn-white">Say hello <span class="arr">→</span></a>
+            <div class="actions">
+              <a [href]="'mailto:' + links.email" class="btn btn-white" hmMagnetic>Say hello <span class="arr">→</span></a>
+              <button type="button" class="copy" (click)="copyEmail()" [attr.aria-label]="'Copy email address ' + links.email">
+                <span>{{ links.email }}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+              </button>
+            </div>
             <div class="socials">
               <a [href]="links.instagram" target="_blank" rel="noopener" aria-label="Instagram">
                 <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" class="fill" /></svg>
@@ -41,6 +48,7 @@ import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
         </div>
       </div>
     </section>
+    <div class="toast" [class.is-on]="copied()" role="status" aria-live="polite">{{ copied() ? 'Email copied ✓' : '' }}</div>
   `,
   styles: `
     .contact {
@@ -88,6 +96,38 @@ import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
       transform: translateY(-2px);
       background: var(--petal);
     }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+    .copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.35s, border-color 0.35s;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: transparent;
+      padding: 15px 22px;
+      color: #fff;
+      font: 500 0.92rem var(--sans);
+    }
+    .copy:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .copy:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .copy svg {
+      width: 17px;
+      height: 17px;
+    }
     .socials {
       display: flex;
       flex-wrap: wrap;
@@ -128,4 +168,19 @@ import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
 })
 export class ContactSectionComponent {
   readonly links = LINKS;
+  readonly copied = signal(false);
+  private timer = 0;
+
+  async copyEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.links.email);
+    } catch {
+      // Clipboard blocked (old browser, insecure context): fall back to the mail app.
+      location.href = 'mailto:' + this.links.email;
+      return;
+    }
+    this.copied.set(true);
+    clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => this.copied.set(false), 2200);
+  }
 }

@@ -47,8 +47,66 @@
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="images/polka.webp" />
+
+    <!-- Boot loader: painted before any JavaScript, so nothing else shows first.
+         IntroComponent drives its count and lifts it once the page is ready. -->
+    <style>
+      html.booting { overflow: hidden; }
+      #boot {
+        position: fixed; inset: 0; z-index: 300;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(60% 60% at 50% 40%, #a3283a, transparent 70%), #8c1c2b;
+        color: #f6dcdb;
+      }
+      #boot .seal {
+        width: 96px; height: 96px; border-radius: 50%;
+        box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 20px 40px -20px rgba(0,0,0,.5);
+        animation: boot-seal 1.1s cubic-bezier(.2,.75,.2,1) both;
+      }
+      #boot .script {
+        margin: 22px 0 26px; font: 400 clamp(2.4rem, 6vw, 3.4rem)/1 'Great Vibes', cursive;
+        opacity: 0; transition: opacity .6s ease;
+      }
+      #boot.fonts .script { opacity: 1; animation: boot-write 1.4s cubic-bezier(.2,.75,.2,1) both; }
+      #boot .meter { width: 160px; height: 1px; background: rgba(255,255,255,.18); overflow: hidden; }
+      #boot .fill {
+        display: block; height: 100%; background: #e3c38f; transform-origin: left;
+        transform: scaleX(var(--p, 0)); transition: transform .25s linear;
+      }
+      /* Before Angular starts, creep forward on its own so the loader never looks stuck. */
+      #boot:not(.driven) .fill { animation: boot-creep 2.5s cubic-bezier(.1,.6,.3,1) forwards; }
+      #boot .count {
+        margin-top: 12px; color: rgba(255,255,255,.75);
+        font: 500 .78rem 'Jost', 'Helvetica Neue', Arial, sans-serif; letter-spacing: .2em;
+        font-variant-numeric: tabular-nums;
+      }
+      #boot .tag {
+        position: absolute; bottom: calc(34px + env(safe-area-inset-bottom));
+        color: rgba(255,255,255,.6); font: 600 .66rem 'Jost', 'Helvetica Neue', Arial, sans-serif;
+        letter-spacing: .3em; text-transform: uppercase;
+      }
+      #boot.lift { animation: boot-lift 1.1s cubic-bezier(.76,0,.24,1) forwards; }
+      #boot.lift > * { opacity: 0; transform: translateY(-30px); transition: opacity .4s, transform .6s cubic-bezier(.76,0,.24,1); }
+      @keyframes boot-seal { from { opacity: 0; transform: scale(.6) rotate(-20deg); } }
+      @keyframes boot-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+      @keyframes boot-creep { from { transform: scaleX(0); } to { transform: scaleX(.3); } }
+      @keyframes boot-lift { to { clip-path: inset(0 0 100% 0); } }
+      @media (prefers-reduced-motion: reduce) {
+        #boot *, #boot.lift { animation: none !important; transition: none !important; }
+        #boot.lift { opacity: 0; }
+      }
+    </style>
   </head>
   <body>
+    <script>document.documentElement.classList.add('booting');</script>
+    <div id="boot" aria-hidden="true">
+      <img class="seal" src="images/seal.svg" alt="" width="96" height="96" />
+      <p class="script">with love, Hima</p>
+      <div class="meter"><span class="fill"></span></div>
+      <p class="count">0</p>
+      <p class="tag">Luxury · Interiors · Marketing</p>
+    </div>
     <hm-root></hm-root>
   </body>
 </html>

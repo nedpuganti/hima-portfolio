@@ -103,7 +103,15 @@ blockquote {
   font-family: var(--display);
   line-height: 1.3;
 
-  em {
+  --n: 14; /* words in the quote */
+
+  .w {
+    /* Each word lights up in turn as --fill (set by ScrollFillDirective) runs 0 → 1. */
+    opacity: clamp(0.16, calc((var(--fill, 1) * (var(--n) + 2) - var(--i)) * 0.7), 1);
+    transition: opacity 0.15s linear;
+  }
+
+  .w--em {
     color: var(--rouge);
   }
 }

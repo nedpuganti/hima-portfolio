@@ -6,12 +6,14 @@ import { ExpertiseSectionComponent } from './components/expertise-section/expert
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { JournalSectionComponent } from './components/journal-section/journal-section.component';
 import { JourneySectionComponent } from './components/journey-section/journey-section.component';
+import { WorkSectionComponent } from './components/work-section/work-section.component';
 
 @Component({
   selector: 'hm-home-page',
   imports: [
     HeroSectionComponent,
     AboutSectionComponent,
+    WorkSectionComponent,
     ExpertiseSectionComponent,
     JournalSectionComponent,
     JourneySectionComponent,
@@ -20,6 +22,7 @@ import { JourneySectionComponent } from './components/journey-section/journey-se
   template: `
     <hm-hero-section />
     <hm-about-section />
+    <hm-work-section />
     <hm-expertise-section />
     <hm-journal-section />
     <hm-journey-section />

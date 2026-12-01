@@ -102,9 +102,14 @@
       content: '';
     }
 
-    &:hover::after {
+    &:hover::after,
+    &.is-active::after {
       transform: scaleX(1);
       transform-origin: left;
+    }
+
+    &.is-active {
+      color: var(--rouge);
     }
   }
 }
@@ -115,6 +120,10 @@
 }
 
 .nav__script {
+  display: none;
+}
+
+.nav__social {
   display: none;
 }
 
@@ -218,45 +227,42 @@
     font-size: 0.74rem;
   }
 
+  /* Phone menu: socials and email pinned along the bottom. */
+  .nav__social {
+    display: flex;
+    position: absolute;
+    right: 24px;
+    bottom: calc(32px + env(safe-area-inset-bottom));
+    left: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+
+    a:not(.btn) {
+      color: var(--body);
+      font-weight: 500;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav__mail {
+      flex-basis: 100%;
+      color: var(--rouge);
+      text-align: center;
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+  }
+
   .nav__script {
     display: block;
     --i: 6;
     margin-top: 18px;
     font-size: 2rem;
-  }
-}
-
-.footer {
-  border-top: 1px solid var(--line);
-  padding: 34px 0 calc(34px + env(safe-area-inset-bottom));
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.footer__row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px 24px;
-}
-
-.footer__sign {
-  color: var(--rouge);
-  font-size: 1.9rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.footer__social {
-  display: flex;
-  gap: 22px;
-
-  a:hover {
-    color: var(--rouge);
   }
 }
 
@@ -269,8 +275,30 @@
     height: 36px;
   }
 
-  .footer__row {
-    flex-direction: column;
-    text-align: center;
+}
+
+/* Skip link: hidden until focused with the keyboard. */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-160%);
+  z-index: 400;
+  transition: transform 0.3s var(--ease);
+  border-radius: 999px;
+  background: var(--ink);
+  padding: 12px 20px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+
+  &:focus {
+    transform: none;
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
   }
+}
+
+main:focus {
+  outline: none;
 }
