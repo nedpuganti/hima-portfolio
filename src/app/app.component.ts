@@ -2,6 +2,7 @@ import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular
 import { RouterOutlet } from '@angular/router';
 
 import { LINKS } from './core/data/hima.data';
+import { SmoothScrollService } from './core/services/smooth-scroll.service';
 import { SiteFooterComponent } from './layout/site-footer/site-footer.component';
 import { CursorComponent } from './shared/components/cursor/cursor.component';
 import { IntroComponent } from './shared/components/intro/intro.component';
@@ -30,9 +31,16 @@ export class AppComponent {
   readonly active = signal('');
   /** True once the routed page has rendered; gates the footer and the boot loader. */
   readonly pageReady = signal(false);
+  /** Phones: the floating "Let's talk" pill shows past the hero, and hides near the contact card. */
+  readonly showPill = signal(false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const smooth = inject(SmoothScrollService);
+    // Smooth scrolling starts once the boot loader has lifted (it locks scrolling until then).
+    const startSmooth = () => smooth.init();
+    addEventListener('hm:ready', startSmooth, { once: true });
+    destroyRef.onDestroy(() => removeEventListener('hm:ready', startSmooth));
     afterNextRender(() => {
       let frame = 0;
       const update = () => {
@@ -48,7 +56,16 @@ export class AppComponent {
           if (el && el.getBoundingClientRect().top < innerHeight * 0.4) current = href;
         }
         this.active.set(current);
+        const contact = document.getElementById('contact');
+        const nearContact = !!contact && contact.getBoundingClientRect().top < innerHeight;
+        this.showPill.set(y > innerHeight * 0.8 && !nearContact && !this.menuOpen());
       };
+
+      // Away-tab title: a small "come back" note while the tab is in the background.
+      const title = document.title;
+      const onVisibility = () => (document.title = document.hidden ? 'Come back soon ♡ Hima Manne' : title);
+      document.addEventListener('visibilitychange', onVisibility);
+      destroyRef.onDestroy(() => document.removeEventListener('visibilitychange', onVisibility));
       const onScroll = () => (frame ||= requestAnimationFrame(update));
       addEventListener('scroll', onScroll, { passive: true });
       update();

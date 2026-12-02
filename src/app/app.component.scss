@@ -302,3 +302,34 @@
 main:focus {
   outline: none;
 }
+
+/* Phones: floating contact pill, slides up once past the hero. */
+.pill {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .pill {
+    display: inline-flex;
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(140%);
+    z-index: 60;
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s;
+    box-shadow: 0 16px 34px -14px rgba(106, 18, 32, 0.7);
+    padding: 8px 20px 8px 8px;
+
+    img {
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+    }
+
+    &.is-on {
+      transform: none;
+    }
+  }
+}

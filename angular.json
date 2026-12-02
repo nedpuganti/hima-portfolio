@@ -30,6 +30,7 @@
             ],
             "inlineStyleLanguage": "scss",
             "styles": [
+              "node_modules/lenis/dist/lenis.css",
               "src/styles.scss"
             ],
             "scripts": []

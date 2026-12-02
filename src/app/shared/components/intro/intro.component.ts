@@ -28,6 +28,7 @@ export class IntroComponent {
       const root = document.documentElement;
       if (!boot) {
         root.classList.remove('booting');
+        dispatchEvent(new Event('hm:ready'));
         return;
       }
 
@@ -60,9 +61,15 @@ export class IntroComponent {
       };
       render();
 
+      let finished = false;
       const finish = () => {
         boot.remove();
         root.classList.remove('booting');
+        if (!finished) {
+          finished = true;
+          // Lets the app start things that must wait for the curtain (smooth scrolling).
+          dispatchEvent(new Event('hm:ready'));
+        }
       };
       const lift = () => {
         root.classList.remove('booting');

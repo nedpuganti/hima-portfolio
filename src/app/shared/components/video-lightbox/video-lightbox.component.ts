@@ -1,6 +1,8 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
+import { SmoothScrollService } from '../../../core/services/smooth-scroll.service';
+
 export interface LightboxVideo {
   id: string;
   title: string;
@@ -14,7 +16,7 @@ export interface LightboxVideo {
 @Component({
   selector: 'hm-video-lightbox',
   template: `
-    <dialog #dialog class="lb" (close)="video.set(null)" (click)="backdrop($event)" [attr.aria-label]="video()?.title ?? 'Video'">
+    <dialog #dialog class="lb" data-lenis-prevent (close)="onClose()" (click)="backdrop($event)" [attr.aria-label]="video()?.title ?? 'Video'">
       @if (video(); as v) {
         <div class="lb__frame">
           <iframe
@@ -152,11 +154,18 @@ export class VideoLightboxComponent {
   });
 
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly smooth = inject(SmoothScrollService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   open(video: LightboxVideo): void {
     this.video.set(video);
+    this.smooth.stop();
     this.dialog().nativeElement.showModal();
+  }
+
+  onClose(): void {
+    this.video.set(null);
+    this.smooth.start();
   }
 
   close(): void {

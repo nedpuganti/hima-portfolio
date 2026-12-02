@@ -47,6 +47,10 @@
   <router-outlet (activate)="pageReady.set(true)" />
 </main>
 
+<a href="#contact" class="pill btn btn-fill" [class.is-on]="showPill()" [attr.tabindex]="showPill() ? null : -1" [attr.aria-hidden]="!showPill()">
+  <img src="images/seal.svg" alt="" width="26" height="26" /> Let's talk
+</a>
+
 <!-- The footer waits for the page, so it never paints above empty content. -->
 @if (pageReady()) {
   <hm-site-footer />
