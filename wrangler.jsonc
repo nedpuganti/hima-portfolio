@@ -1,7 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hima-portfolio",
+  // Hima's site lives in the personal "Naren" account. Pinned so a deploy can never land in another account.
+  "account_id": "35be49c0e0714e1339940f7e66c0f78c",
   "compatibility_date": "2026-08-04",
+  // Cloudflare Workers Builds (and `npm run deploy`) run this before uploading.
+  "build": {
+    "command": "npm run build-prod"
+  },
   // Static assets only: Cloudflare serves the Angular build and honours public/_headers.
   "assets": {
     "directory": "./dist/HimaPortfolio/browser",

@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "build-prod": "ng build --configuration production",
-    "deploy": "ng build --configuration production && npx wrangler deploy",
+    "deploy": "wrangler deploy",
     "test": "jest",
     "lint": "ng lint",
     "prettier": "prettier --write \"./**/*.{js,ts}\""
@@ -62,7 +62,8 @@
     "prettier-plugin-organize-attributes": "1.0.0",
     "ts-node": "10.9.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "wrangler": "4.169.1"
   },
   "trustedDependencies": [
     "@parcel/watcher",
