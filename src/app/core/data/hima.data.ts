@@ -168,6 +168,11 @@ export interface WorkItem {
   metrics: Stat[];
   image: string;
   alt: string;
+  /**
+   * The case-study panel's story. Roles from her resume are looked up in EXPERIENCE by
+   * `house`; anything that isn't a resume role (her channel) carries its own here.
+   */
+  story?: Pick<Role, 'years' | 'title' | 'points' | 'highlight'>;
 }
 
 /** Selected Work: chapters of her career, told as editorial case cards (from her resume). */
@@ -212,7 +217,17 @@ export const WORK: WorkItem[] = [
       { value: '30', label: 'Films' }
     ],
     image: 'images/portrait-nyc.webp',
-    alt: 'Portrait of Hima in New York'
+    alt: 'Portrait of Hima in New York',
+    story: {
+      years: 'Ongoing',
+      title: 'Creator, With Love, Hima',
+      points: [
+        'Plans, shoots and edits every film: city guides, intentional luxury, fashion, interiors and travel.',
+        'Builds a consistent visual identity across YouTube and Instagram, from thumbnails to colour palette.',
+        'Grew a community of 18.3K subscribers across 30 films.'
+      ],
+      highlight: '18.3K subscribers · 30 films, made end to end'
+    }
   }
 ];
 

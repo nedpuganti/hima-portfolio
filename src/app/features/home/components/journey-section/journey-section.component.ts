@@ -1,11 +1,12 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { EDUCATION, EXPERIENCE, SKILLS } from '../../../../core/data/hima.data';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'hm-journey-section',
-  imports: [RevealDirective],
+  imports: [RevealDirective, RouterLink],
   template: `
     <section class="section journey" id="journey">
       <div class="wrap grid">
@@ -33,7 +34,10 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
             </ul>
           </div>
 
-          <a href="#contact" class="btn btn-line" hmReveal [delay]="300">Request my CV <span class="arr">→</span></a>
+          <div class="cv-links" hmReveal [delay]="300">
+            <a href="Hima-Manne-CV.pdf" class="btn btn-fill" download>Download CV <span class="arr">↓</span></a>
+            <a routerLink="/cv" class="btn btn-line">View online</a>
+          </div>
         </aside>
 
         <div class="tl-wrap" #tl [style.--p]="progress()">
@@ -74,6 +78,11 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
       position: sticky;
       top: 110px;
       align-self: start;
+    }
+    .cv-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .block {
       margin: 8px 0 34px;

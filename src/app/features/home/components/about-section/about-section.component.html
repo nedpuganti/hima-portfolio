@@ -1,8 +1,10 @@
-<div class="ribbon" aria-hidden="true">
-  <div class="ribbon__track">
-    @for (item of ribbon; track $index) {
-      <span>{{ item }}</span><i>✦</i>
-    }
+<div class="ribbon" aria-hidden="true" data-cursor-light>
+  <div class="ribbon__lean" hmVelocityMarquee>
+    <div class="ribbon__track">
+      @for (item of ribbon; track $index) {
+        <span>{{ item }}</span><i>✦</i>
+      }
+    </div>
   </div>
 </div>
 

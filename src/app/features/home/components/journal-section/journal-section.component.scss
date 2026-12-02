@@ -151,36 +151,57 @@ h3 {
   font-size: 3rem;
 }
 
-.insta__grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+.strip {
   margin-top: 50px;
+  padding-bottom: clamp(70px, 9vw, 110px);
+  overflow: hidden;
+}
 
-  a {
-    position: relative;
-    aspect-ratio: 1;
-    overflow: hidden;
+.strip__track {
+  display: flex;
+  gap: 14px;
+  animation: strip 48s linear infinite;
+  width: max-content;
 
-    &::after {
-      display: grid;
-      position: absolute;
-      inset: 0;
-      place-items: center;
-      transition: opacity 0.4s;
-      background: rgba(140, 28, 43, 0.5);
-      color: #fff;
-      font-size: 2rem;
-      content: '♡';
-      opacity: 0;
-    }
+  &:hover {
+    animation-play-state: paused;
+  }
+}
 
-    &:hover::after {
-      opacity: 1;
-    }
+@keyframes strip {
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
 
-    &:hover img {
-      transform: scale(1.07);
-    }
+.strip__tile {
+  position: relative;
+  background: var(--petal);
+  flex: none;
+  border-radius: 18px;
+  width: clamp(170px, 21vw, 290px);
+  aspect-ratio: 1;
+  overflow: hidden;
+
+  &::after {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    place-items: center;
+    transition: opacity 0.4s;
+    background: rgba(140, 28, 43, 0.45);
+    color: #fff;
+    font-size: 2rem;
+    content: '♡';
+    opacity: 0;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+
+  &:hover img {
+    transform: scale(1.07);
   }
 
   img {
@@ -191,12 +212,21 @@ h3 {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .strip__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+    width: auto;
+  }
+  .strip__tile:nth-child(n + 7) {
+    display: none;
+  }
+}
+
 @media (max-width: 1020px) {
   .vids {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .insta__grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 

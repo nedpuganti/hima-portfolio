@@ -1,6 +1,8 @@
 <section class="hero" id="top">
-  @defer (on idle) {
-    <hm-silk-scene variant="hero" />
+  @if (show3d) {
+    @defer (on idle) {
+      <hm-silk-scene variant="hero" />
+    }
   }
 
   <div class="wrap hero__grid">
@@ -47,14 +49,14 @@
     </div>
 
     <div class="hero__art">
-      <div class="art__outline"></div>
-      <div class="arch art__main" [hmParallax]="-0.05">
+      <div class="art__outline" [hmDepth]="-14"></div>
+      <div class="arch art__main" [hmParallax]="-0.05" [hmDepth]="16">
         <img src="images/polka.webp" alt="Hima in a polka-dot dress on a garden path" fetchpriority="high" />
       </div>
-      <div class="arch art__small" [hmParallax]="0.08">
+      <div class="arch art__small" [hmParallax]="0.08" [hmDepth]="34">
         <img src="images/rouge-bag.webp" alt="Red roses and a rouge handbag" />
       </div>
-      <div class="badge" aria-hidden="true">
+      <div class="badge" aria-hidden="true" [hmDepth]="-26" data-cursor-light>
         <svg viewBox="0 0 120 120">
           <defs><path id="badge-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
           <text><textPath href="#badge-circle">LUXURY · INTERIORS · MARKETING ·</textPath></text>

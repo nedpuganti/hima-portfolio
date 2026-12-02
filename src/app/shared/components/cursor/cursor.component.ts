@@ -79,13 +79,32 @@ import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, vie
     .ring--label span {
       opacity: 1;
     }
+    /* Over rouge areas (data-cursor-light) the cursor turns white so it never disappears. */
+    :host(.light) .dot {
+      background: #fff;
+    }
+    :host(.light) .ring {
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+    :host(.light) .ring--link {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.18);
+    }
+    :host(.light) .ring--label {
+      background: #fff;
+    }
+    :host(.light) .ring--label span {
+      color: var(--rouge);
+    }
   `,
-  host: { '[class.on]': 'active()', 'aria-hidden': 'true' }
+  host: { '[class.on]': 'active()', '[class.light]': 'light()', 'aria-hidden': 'true' }
 })
 export class CursorComponent {
   readonly active = signal(false);
   readonly mode = signal<'none' | 'link'>('none');
   readonly label = signal('');
+  /** True over rouge areas, where a rouge cursor would vanish. */
+  readonly light = signal(false);
 
   private readonly dot = viewChild.required<ElementRef<HTMLElement>>('dot');
   private readonly ring = viewChild.required<ElementRef<HTMLElement>>('ring');
@@ -119,6 +138,7 @@ export class CursorComponent {
         const el = e.target instanceof Element ? e.target : null;
         const labelled = el?.closest<HTMLElement>('[data-cursor]');
         this.label.set(labelled?.dataset['cursor'] ?? '');
+        this.light.set(!!el?.closest('[data-cursor-light], .btn-fill'));
         this.mode.set(!labelled && el?.closest('a, button, [role="button"]') ? 'link' : 'none');
       };
       const onLeave = () => this.active.set(false);

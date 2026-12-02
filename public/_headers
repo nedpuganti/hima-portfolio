@@ -10,3 +10,17 @@
 
 /*.css
   Cache-Control: public, max-age=31536000, immutable
+
+# Photos, icons and the share card don't have hashed names, so cache them for 30 days
+# (a redeploy with changed photos is picked up within that window, or rename the file).
+/images/*
+  Cache-Control: public, max-age=2592000
+
+/*.png
+  Cache-Control: public, max-age=2592000
+
+/*.svg
+  Cache-Control: public, max-age=2592000
+
+/favicon.ico
+  Cache-Control: public, max-age=2592000

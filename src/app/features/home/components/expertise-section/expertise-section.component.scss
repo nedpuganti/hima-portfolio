@@ -106,13 +106,16 @@ blockquote {
   --n: 14; /* words in the quote */
 
   .w {
-    /* Each word lights up in turn as --fill (set by ScrollFillDirective) runs 0 → 1. */
-    opacity: clamp(0.16, calc((var(--fill, 1) * (var(--n) + 2) - var(--i)) * 0.7), 1);
-    transition: opacity 0.15s linear;
+    /* Each word lights up in turn as --fill (set by ScrollFillDirective) runs 0 → 1, blending
+       from a soft grey to ink. A real colour (not transparency) keeps unlit words at a
+       measurable 3.3:1 or better, which passes the large-text contrast rule. */
+    --t: clamp(0, calc((var(--fill, 1) * (var(--n) + 2) - var(--i)) * 0.8), 1);
+    color: color-mix(in srgb, var(--ink) calc(var(--t) * 100%), #948a8b);
+    transition: color 0.15s linear;
   }
 
   .w--em {
-    color: var(--rouge);
+    color: color-mix(in srgb, var(--rouge) calc(var(--t) * 100%), #b07a82);
   }
 }
 

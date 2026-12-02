@@ -46,8 +46,12 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Native smooth anchors for touch screens; Lenis handles them (and must own scrolling) on desktop. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -300,6 +304,19 @@ html.has-cursor * {
   cursor: none !important;
 }
 
+/* The loader and the video dialog sit above the custom cursor, so give the normal one back there. */
+html.has-cursor.booting,
+html.has-cursor.booting *,
+html.has-cursor dialog[open],
+html.has-cursor dialog[open] * {
+  cursor: auto !important;
+}
+
+html.has-cursor dialog[open] button,
+html.has-cursor dialog[open] a {
+  cursor: pointer !important;
+}
+
 /* A whisper of film grain over everything, like printed paper. */
 body::after {
   position: fixed;
@@ -392,4 +409,34 @@ button:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Printing (the /cv page): paper-white, content only. */
+@media print {
+  #boot,
+  .skip,
+  .progress,
+  .nav,
+  .pill,
+  hm-cursor,
+  hm-site-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  @page {
+    margin: 11mm 14mm;
+  }
+}
+
+/* Failed images (see AppComponent): hide the broken-image icon; the frame's blush shows instead. */
+img.img-failed {
+  opacity: 0;
 }

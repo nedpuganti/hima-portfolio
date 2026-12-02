@@ -11,7 +11,7 @@ import { MagneticDirective } from '../../shared/directives/magnetic.directive';
   selector: 'hm-site-footer',
   imports: [MagneticDirective],
   template: `
-    <footer class="footer">
+    <footer class="footer" data-cursor-light>
       <div class="wrap">
         <div class="lead">
           <p class="lead__kicker">say hello</p>
@@ -36,6 +36,7 @@ import { MagneticDirective } from '../../shared/directives/magnetic.directive';
             <a href="#work">Selected work</a>
             <a href="#journal">Journal</a>
             <a href="#journey">Journey</a>
+            <a href="Hima-Manne-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
           </nav>
           <div class="col">
             <h2 class="label">Elsewhere</h2>

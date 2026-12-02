@@ -61,6 +61,15 @@ export class AppComponent {
         this.showPill.set(y > innerHeight * 0.8 && !nearContact && !this.menuOpen());
       };
 
+      // A photo or thumbnail that fails to load fades out over its blush frame,
+      // instead of showing the browser's broken-image icon. (Image errors don't bubble,
+      // so listen in the capture phase.)
+      const onImgError = (e: Event) => {
+        if (e.target instanceof HTMLImageElement) e.target.classList.add('img-failed');
+      };
+      addEventListener('error', onImgError, true);
+      destroyRef.onDestroy(() => removeEventListener('error', onImgError, true));
+
       // Away-tab title: a small "come back" note while the tab is in the background.
       const title = document.title;
       const onVisibility = () => (document.title = document.hidden ? 'Come back soon ♡ Hima Manne' : title);

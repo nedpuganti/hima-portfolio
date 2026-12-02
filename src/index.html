@@ -47,7 +47,10 @@
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="images/seal.svg" fetchpriority="high" />
     <link rel="preload" as="image" href="images/polka.webp" />
+    <!-- The loader's own fonts, fetched straight away (the app's stylesheet loads later). -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@500;600&display=swap" />
 
     <!-- Boot loader: painted before any JavaScript, so nothing else shows first.
          IntroComponent drives its count and lifts it once the page is ready. -->
@@ -59,9 +62,14 @@
         background: radial-gradient(60% 60% at 50% 40%, #a3283a, transparent 70%), #8c1c2b;
         color: #f6dcdb;
       }
+      /* The seal is rouge too, so a gold halo and a light ring lift it off the curtain. */
       #boot .seal {
-        width: 96px; height: 96px; border-radius: 50%;
-        box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 20px 40px -20px rgba(0,0,0,.5);
+        width: 112px; height: 112px; border-radius: 50%;
+        box-shadow:
+          0 0 0 3px #e3c38f,
+          0 0 0 12px rgba(255,255,255,.1),
+          0 0 60px 10px rgba(255,214,200,.28),
+          0 24px 50px -20px rgba(0,0,0,.55);
         animation: boot-seal 1.1s cubic-bezier(.2,.75,.2,1) both;
       }
       #boot .script {
@@ -88,7 +96,8 @@
       }
       #boot.lift { animation: boot-lift 1.1s cubic-bezier(.76,0,.24,1) forwards; }
       #boot.lift > * { opacity: 0; transform: translateY(-30px); transition: opacity .4s, transform .6s cubic-bezier(.76,0,.24,1); }
-      @keyframes boot-seal { from { opacity: 0; transform: scale(.6) rotate(-20deg); } }
+      /* Full size from the first frame and no fade, so the seal counts as painted immediately. */
+      @keyframes boot-seal { from { transform: rotate(-35deg); } }
       @keyframes boot-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
       @keyframes boot-creep { from { transform: scaleX(0); } to { transform: scaleX(.3); } }
       @keyframes boot-lift { to { clip-path: inset(0 0 100% 0); } }
@@ -99,14 +108,29 @@
     </style>
   </head>
   <body>
-    <script>document.documentElement.classList.add('booting');</script>
+    <script>
+      document.documentElement.classList.add('booting');
+      // Every visit starts at the top, after the loader. (Restored positions would otherwise
+      // make the smooth scroller glide down on its own.) Deep links (#journey) are handled later.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
     <div id="boot" aria-hidden="true">
-      <img class="seal" src="images/seal.svg" alt="" width="96" height="96" />
+      <img class="seal" src="images/seal.svg" alt="" width="112" height="112" />
       <p class="script">with love, Hima</p>
       <div class="meter"><span class="fill"></span></div>
       <p class="count">0</p>
       <p class="tag">Luxury · Interiors · Marketing</p>
     </div>
+    <script>
+      // Reveal the signature the moment its font arrives, without waiting for the app
+      // (and after 1.2 s regardless, so a slow font never leaves it blank).
+      (function () {
+        var boot = document.getElementById('boot');
+        var show = function () { boot && boot.classList.add('fonts'); };
+        if (document.fonts && document.fonts.load) document.fonts.load('1em "Great Vibes"').then(show, show);
+        setTimeout(show, 1200);
+      })();
+    </script>
     <hm-root></hm-root>
   </body>
 </html>

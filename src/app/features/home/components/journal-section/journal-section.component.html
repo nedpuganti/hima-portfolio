@@ -55,11 +55,24 @@
       <a [href]="links.instagram" target="_blank" rel="noopener">&#64;withlove<em>hima</em></a>
     </h2>
   </div>
-  <div class="insta__grid">
-    @for (t of tiles; track t.src; let i = $index) {
-      <a [href]="links.instagram" target="_blank" rel="noopener" hmReveal="zoom" [delay]="i * 80" [attr.aria-label]="t.alt + ' on Instagram'">
-        <img [src]="t.src" [alt]="t.alt" loading="lazy" />
-      </a>
-    }
+  <!-- Drifting filmstrip: loops forever, reacts to scroll speed, pauses on hover. -->
+  <div class="strip" hmReveal="fade">
+    <div class="strip__lean" hmVelocityMarquee>
+      <div class="strip__track">
+        @for (t of strip; track $index; let i = $index) {
+          <a
+            class="strip__tile"
+            [href]="links.instagram"
+            target="_blank"
+            rel="noopener"
+            data-cursor="View"
+            [attr.aria-label]="t.alt + ' on Instagram'"
+            [attr.aria-hidden]="i >= tiles.length ? 'true' : null"
+            [attr.tabindex]="i >= tiles.length ? -1 : null">
+            <img [src]="t.src" [alt]="i >= tiles.length ? '' : t.alt" loading="lazy" />
+          </a>
+        }
+      </div>
+    </div>
   </div>
 </section>

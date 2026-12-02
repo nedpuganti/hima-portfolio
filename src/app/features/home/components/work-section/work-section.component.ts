@@ -1,8 +1,10 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 
 import { MAISONS, WORK } from '../../../../core/data/hima.data';
+import { CaseStudyComponent } from '../../../../shared/components/case-study/case-study.component';
 import { CountUpDirective } from '../../../../shared/directives/count-up.directive';
 import { MagneticDirective } from '../../../../shared/directives/magnetic.directive';
+import { VelocityMarqueeDirective } from '../../../../shared/directives/velocity-marquee.directive';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 /**
@@ -12,7 +14,7 @@ import { RevealDirective } from '../../../../shared/directives/reveal.directive'
  */
 @Component({
   selector: 'hm-work-section',
-  imports: [RevealDirective, CountUpDirective, MagneticDirective],
+  imports: [RevealDirective, CountUpDirective, MagneticDirective, VelocityMarqueeDirective, CaseStudyComponent],
   templateUrl: './work-section.component.html',
   styleUrl: './work-section.component.scss',
   host: { '[class.pinned]': 'pinned()' }
@@ -59,6 +61,19 @@ export class WorkSectionComponent {
       };
 
       const onScroll = () => (frame ||= requestAnimationFrame(update));
+
+      // Keyboard users: the pinned track moves by scroll position, so focusing a card that's
+      // off to the side would leave it out of view. Scroll to the point that shows it.
+      const onFocus = (e: FocusEvent) => {
+        if (!this.pinned()) return;
+        const card = (e.target as HTMLElement).closest<HTMLElement>('.track > *');
+        if (!card) return;
+        const p = Math.min(Math.max((card.offsetLeft - innerWidth * 0.2) / Math.max(distance, 1), 0), 1);
+        scrollTo({ top: section.getBoundingClientRect().top + scrollY + p * distance, behavior: 'instant' });
+      };
+      track.addEventListener('focusin', onFocus);
+      destroyRef.onDestroy(() => track.removeEventListener('focusin', onFocus));
+
       const ro = new ResizeObserver(() => requestAnimationFrame(measure));
       ro.observe(track);
       addEventListener('scroll', onScroll, { passive: true });

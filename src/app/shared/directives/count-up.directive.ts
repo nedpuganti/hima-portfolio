@@ -1,5 +1,7 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
 
+import { formatFigure, parseFigure } from '../../core/utils/figure';
+
 /**
  * Counts a figure up from zero the first time it scrolls into view, keeping any prefix and
  * suffix: "+296%", "+86.6%", "18.3K", "30". Text without a number is left as it is.
@@ -17,13 +19,21 @@ export class CountUpDirective {
     afterNextRender(() => {
       const text = this.value();
       this.el.textContent = text;
-      const match = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(text);
-      if (!match || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const figure = parseFigure(text);
+      if (!figure || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const [, prefix, num, suffix] = match;
-      const target = parseFloat(num);
-      const decimals = num.includes('.') ? num.split('.')[1].length : 0;
-      const render = (v: number) => (this.el.textContent = `${prefix}${v.toFixed(decimals)}${suffix}`);
+      // Screen readers get the final figure; the animated digits are hidden from them,
+      // so nobody hears "+147%" halfway through the count.
+      const spoken = document.createElement('span');
+      spoken.className = 'sr-only';
+      spoken.textContent = text;
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      shown.textContent = text;
+      this.el.replaceChildren(spoken, shown);
+
+      const target = figure.value;
+      const render = (v: number) => (shown.textContent = formatFigure(figure, v));
       let frame = 0;
 
       const run = () => {

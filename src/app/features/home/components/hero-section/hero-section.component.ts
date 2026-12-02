@@ -1,18 +1,22 @@
 import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 
 import { ROLES } from '../../../../core/data/hima.data';
+import { prefersDataSaver } from '../../../../core/utils/data-saver';
 import { MagneticDirective } from '../../../../shared/directives/magnetic.directive';
+import { PointerDepthDirective } from '../../../../shared/directives/pointer-depth.directive';
 import { ParallaxDirective } from '../../../../shared/directives/parallax.directive';
 import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
 
 @Component({
   selector: 'hm-hero-section',
-  imports: [SilkSceneComponent, ParallaxDirective, MagneticDirective],
+  imports: [SilkSceneComponent, ParallaxDirective, MagneticDirective, PointerDepthDirective],
   templateUrl: './hero-section.component.html',
   styleUrl: './hero-section.component.scss'
 })
 export class HeroSectionComponent {
   readonly roles = ROLES;
+  /** Skip the 3D scene (and its download) when the visitor has Data Saver on. */
+  readonly show3d = !prefersDataSaver();
   /** Each letter animates in on its own, so the name is split here. */
   readonly first = [...'Hima'];
   readonly last = [...'Manne'];

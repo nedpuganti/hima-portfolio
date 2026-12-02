@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 
 import { LINKS } from '../../../../core/data/hima.data';
+import { prefersDataSaver } from '../../../../core/utils/data-saver';
 import { MagneticDirective } from '../../../../shared/directives/magnetic.directive';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
@@ -11,11 +12,13 @@ import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
   template: `
     <section class="contact" id="contact">
       <div class="wrap">
-        <div class="card" hmReveal="zoom">
-          @defer (on viewport) {
-            <hm-silk-scene variant="petals" />
-          } @placeholder {
-            <div></div>
+        <div class="card" hmReveal="zoom" data-cursor-light>
+          @if (show3d) {
+            @defer (on viewport) {
+              <hm-silk-scene variant="petals" />
+            } @placeholder {
+              <div></div>
+            }
           }
           <div class="card__body">
             <span class="script">let's work together</span>
@@ -168,6 +171,8 @@ import { SilkSceneComponent } from '../silk-scene/silk-scene.component';
 })
 export class ContactSectionComponent {
   readonly links = LINKS;
+  /** Skip the 3D petals (and their download) when the visitor has Data Saver on. */
+  readonly show3d = !prefersDataSaver();
   readonly copied = signal(false);
   private timer = 0;
 

@@ -13,6 +13,15 @@ export class SmoothScrollService implements OnDestroy {
   /** Start once the boot loader has gone, so it doesn't fight the scroll lock. */
   init(): void {
     if (this.lenis) return;
+
+    // A deep link (himamanne.com/#journey) lands on its section instantly; otherwise start at the top.
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target) {
+      scrollTo({ top: target.getBoundingClientRect().top + scrollY - 10, behavior: 'instant' });
+    } else {
+      scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
 
     this.lenis = new Lenis({
